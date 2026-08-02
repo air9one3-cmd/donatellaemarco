@@ -8,3 +8,5 @@ PUBBLICAZIONE SU GITHUB
 
 Nota: sostituisci hero.jpg con una vostra foto, mantenendo esattamente lo stesso nome.
 Il modulo RSVP è per ora solo grafico: lo collegheremo dopo.
+
+Aggiornamento: nuovo monogramma integrato in HTML/CSS, dati parcheggio, bambini e intestatari aggiornati.
