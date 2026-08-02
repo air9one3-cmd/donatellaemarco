@@ -11,7 +11,7 @@
   <meta property="og:description" content="10 ottobre 2026 — Ci sposiamo!">
   <meta property="og:type" content="website">
 
-  <link rel="stylesheet" href="style.css?v=2">
+  <link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
 
@@ -52,6 +52,16 @@
     <div><strong id="hours">--</strong><span>ore</span></div>
     <div><strong id="minutes">--</strong><span>minuti</span></div>
     <div><strong id="seconds">--</strong><span>secondi</span></div>
+  </div>
+</section>
+
+
+<section class="guest-welcome" id="guestWelcome" hidden>
+  <div class="guest-welcome-inner">
+    <p class="eyebrow" id="guestWelcomeEyebrow">Il nostro invito per te</p>
+    <h2 id="guestWelcomeTitle">Ciao!</h2>
+    <p id="guestWelcomeText"></p>
+    <p class="guest-current-status" id="guestCurrentStatus" hidden></p>
   </div>
 </section>
 
@@ -120,13 +130,13 @@
 <section class="rsvp-section" id="rsvp">
   <div class="rsvp-inner">
     <p class="eyebrow light">RSVP</p>
-    <h2>Conferma la tua presenza</h2>
-    <p>Ti chiediamo di farci sapere se sarai dei nostri e di segnalarci eventuali intolleranze o esigenze particolari.</p>
+    <h2 id="rsvpHeading">Conferma la tua presenza</h2>
+    <p id="rsvpIntro">Ti chiediamo di farci sapere se sarai dei nostri e di segnalarci eventuali intolleranze o esigenze particolari.</p>
 
     <form class="rsvp-form rsvp-wizard" id="rsvpForm">
       <div class="rsvp-step active" data-step="1">
         <p class="step-number">1 di 3</p>
-        <h3 class="step-title">Come ti chiami?</h3>
+        <h3 class="step-title" id="nameStepTitle">Come ti chiami?</h3>
         <label>
           Nome e cognome
           <input type="text" name="nome" id="guestName" placeholder="Es. Mario Rossi" autocomplete="name" required>
@@ -136,22 +146,22 @@
 
       <div class="rsvp-step" data-step="2">
         <p class="step-number">2 di 3</p>
-        <h3 class="step-title">Sarai con noi?</h3>
+        <h3 class="step-title" id="attendanceTitle">Sarai con noi?</h3>
 
         <div class="attendance-options">
           <label class="attendance-card">
             <input type="radio" name="presenza" value="Sì" required>
             <span>
-              <strong>Sì, con piacere</strong>
-              <small>Non vedo l'ora di festeggiare con voi</small>
+              <strong id="yesLabel">Sì, con piacere</strong>
+              <small id="yesDescription">Non vedo l'ora di festeggiare con voi</small>
             </span>
           </label>
 
           <label class="attendance-card">
             <input type="radio" name="presenza" value="No" required>
             <span>
-              <strong>Purtroppo non potrò esserci</strong>
-              <small>Vi sarò vicino con il pensiero</small>
+              <strong id="noLabel">Purtroppo non potrò esserci</strong>
+              <small id="noDescription">Vi sarò vicino con il pensiero</small>
             </span>
           </label>
         </div>
@@ -168,8 +178,8 @@
 
         <div id="guestFields">
           <label>
-            Numero totale di persone
-            <input type="number" name="persone" min="1" max="8" value="1" inputmode="numeric">
+            Quanti sarete in totale?
+            <input type="number" name="persone" min="1" max="12" value="1" inputmode="numeric">
           </label>
 
           <label>
@@ -220,12 +230,12 @@
 
 <section class="section gift-section section-light" id="regalo">
   <p class="eyebrow">Un pensiero per noi</p>
-  <h2>La vostra presenza sarà il regalo più bello</h2>
-  <p class="gift-copy">
+  <h2 id="giftHeading">La vostra presenza sarà il regalo più bello</h2>
+  <p class="gift-copy" id="giftCopy">
     Se desiderate contribuire ai nostri progetti futuri, potete fare riferimento a questo IBAN.
   </p>
 
-  <div class="iban-box">
+  <div class="iban-box" id="ibanBox">
     <span>IBAN</span>
     <strong>IT80 K036 6901 6000 8300 4372 256</strong>
     <small>Intestatari: Donatella Vitiello e Marco Bittoni</small>
@@ -240,6 +250,6 @@
   <small>10 ottobre 2026</small>
 </footer>
 
-<script src="script.js?v=2"></script>
+<script src="script.js?v=3"></script>
 </body>
 </html>

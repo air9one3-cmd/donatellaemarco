@@ -1079,3 +1079,65 @@ h2 {
     padding: 22px 18px;
   }
 }
+
+
+/* Invito personalizzato tramite ID */
+.guest-welcome {
+  background: var(--paper);
+  border-bottom: 1px solid var(--line);
+}
+
+.guest-welcome-inner {
+  width: min(820px, calc(100% - 40px));
+  margin: 0 auto;
+  padding: 76px 0;
+  text-align: center;
+}
+
+.guest-welcome h2 {
+  margin-bottom: 22px;
+}
+
+.guest-welcome p:not(.eyebrow) {
+  max-width: 680px;
+  margin-left: auto;
+  margin-right: auto;
+  color: var(--muted);
+  font-size: 1.08rem;
+}
+
+.guest-current-status {
+  margin-top: 24px !important;
+  padding: 15px 18px;
+  border: 1px solid rgba(199, 161, 91, .5);
+  border-radius: 16px;
+  background: rgba(199, 161, 91, .09);
+  color: var(--text) !important;
+  font-size: .94rem !important;
+}
+
+#guestName[readonly] {
+  background: rgba(255, 255, 255, .82);
+  color: var(--navy);
+  cursor: default;
+}
+
+body.guest-loading::after {
+  content: "Personalizzazione dell’invito…";
+  position: fixed;
+  z-index: 999;
+  left: 50%;
+  bottom: calc(24px + env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  padding: 12px 18px;
+  border-radius: 999px;
+  background: rgba(15, 27, 52, .94);
+  color: white;
+  box-shadow: 0 12px 36px rgba(15, 27, 52, .25);
+  font-size: .85rem;
+  white-space: nowrap;
+}
+
+[hidden] {
+  display: none !important;
+}
