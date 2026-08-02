@@ -1,1 +1,40 @@
-const weddingDate=new Date("2026-10-10T11:00:00+02:00").getTime();const $=id=>document.getElementById(id);function updateCountdown(){const distance=weddingDate-Date.now();if(distance<=0){$("countdown").innerHTML="<p>Oggi è il grande giorno.</p>";return}$("days").textContent=Math.floor(distance/(1000*60*60*24));$("hours").textContent=Math.floor((distance/(1000*60*60))%24);$("minutes").textContent=Math.floor((distance/(1000*60))%60);$("seconds").textContent=Math.floor((distance/1000)%60)}updateCountdown();setInterval(updateCountdown,1000);window.addEventListener("load",()=>setTimeout(()=>$("loader").classList.add("hidden"),450));const b=$("menuButton"),m=$("mobileMenu");b.addEventListener("click",()=>{const o=m.classList.toggle("open");document.body.classList.toggle("menu-open",o);b.setAttribute("aria-expanded",String(o))});m.querySelectorAll("a").forEach(l=>l.addEventListener("click",()=>{m.classList.remove("open");document.body.classList.remove("menu-open");b.setAttribute("aria-expanded","false")}));const ob=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("visible");ob.unobserve(e.target)}})},{threshold:.15});document.querySelectorAll(".reveal").forEach(e=>ob.observe(e));
+const weddingDate = new Date("2026-10-10T12:00:00+02:00").getTime();
+
+function updateCountdown() {
+  const now = Date.now();
+  const distance = weddingDate - now;
+
+  if (distance <= 0) {
+    document.querySelector(".countdown").innerHTML = "<p>Oggi è il grande giorno.</p>";
+    return;
+  }
+
+  document.getElementById("days").textContent =
+    Math.floor(distance / (1000 * 60 * 60 * 24));
+  document.getElementById("hours").textContent =
+    Math.floor((distance / (1000 * 60 * 60)) % 24);
+  document.getElementById("minutes").textContent =
+    Math.floor((distance / (1000 * 60)) % 60);
+  document.getElementById("seconds").textContent =
+    Math.floor((distance / 1000) % 60);
+}
+
+updateCountdown();
+setInterval(updateCountdown, 1000);
+
+const menuToggle = document.getElementById("menuToggle");
+const menu = document.getElementById("menu");
+
+menuToggle.addEventListener("click", () => {
+  const open = menu.classList.toggle("open");
+  document.body.classList.toggle("menu-open", open);
+  menuToggle.setAttribute("aria-expanded", String(open));
+});
+
+menu.querySelectorAll("a").forEach(link => {
+  link.addEventListener("click", () => {
+    menu.classList.remove("open");
+    document.body.classList.remove("menu-open");
+    menuToggle.setAttribute("aria-expanded", "false");
+  });
+});
