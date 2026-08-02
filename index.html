@@ -123,53 +123,98 @@
     <h2>Conferma la tua presenza</h2>
     <p>Ti chiediamo di farci sapere se sarai dei nostri e di segnalarci eventuali intolleranze o esigenze particolari.</p>
 
-    <form class="rsvp-form" id="rsvpForm">
-      <label>
-        Nome e cognome
-        <input type="text" name="nome" placeholder="Es. Mario Rossi" autocomplete="name" required>
-      </label>
-
-      <label>
-        Sarai presente?
-        <select name="presenza" id="presenza" required>
-          <option value="">Seleziona</option>
-          <option value="Sì">Sì, con piacere</option>
-          <option value="No">Purtroppo non potrò esserci</option>
-        </select>
-      </label>
-
-      <div id="guestFields">
+    <form class="rsvp-form rsvp-wizard" id="rsvpForm">
+      <div class="rsvp-step active" data-step="1">
+        <p class="step-number">1 di 3</p>
+        <h3 class="step-title">Come ti chiami?</h3>
         <label>
-          Numero totale di persone
-          <input type="number" name="persone" min="1" max="8" value="1" inputmode="numeric">
+          Nome e cognome
+          <input type="text" name="nome" id="guestName" placeholder="Es. Mario Rossi" autocomplete="name" required>
         </label>
-
-        <label>
-          Di cui bambini
-          <input type="number" name="bambini" min="0" max="6" value="0" inputmode="numeric">
-        </label>
-
-        <label>
-          Esigenze alimentari
-          <select name="alimentazione">
-            <option value="Nessuna">Nessuna</option>
-            <option value="Vegetariano">Vegetariano</option>
-            <option value="Vegano">Vegano</option>
-            <option value="Celiachia">Celiachia</option>
-            <option value="Altro">Altro</option>
-          </select>
-        </label>
-
-        <label>
-          Allergie, intolleranze o note
-          <textarea name="note" rows="4" placeholder="Scrivi qui eventuali indicazioni"></textarea>
-        </label>
+        <button class="gold-button next-step" type="button">Continua</button>
       </div>
 
-      <button class="gold-button" id="submitRsvp" type="submit">Conferma presenza</button>
-      <p class="rsvp-status" id="rsvpStatus" role="status" aria-live="polite"></p>
-      <small>I dati verranno utilizzati esclusivamente per organizzare il matrimonio.</small>
+      <div class="rsvp-step" data-step="2">
+        <p class="step-number">2 di 3</p>
+        <h3 class="step-title">Sarai con noi?</h3>
+
+        <div class="attendance-options">
+          <label class="attendance-card">
+            <input type="radio" name="presenza" value="Sì" required>
+            <span>
+              <strong>Sì, con piacere</strong>
+              <small>Non vedo l'ora di festeggiare con voi</small>
+            </span>
+          </label>
+
+          <label class="attendance-card">
+            <input type="radio" name="presenza" value="No" required>
+            <span>
+              <strong>Purtroppo non potrò esserci</strong>
+              <small>Vi sarò vicino con il pensiero</small>
+            </span>
+          </label>
+        </div>
+
+        <div class="step-actions">
+          <button class="secondary-step previous-step" type="button">Indietro</button>
+          <button class="gold-button next-step" type="button">Continua</button>
+        </div>
+      </div>
+
+      <div class="rsvp-step" data-step="3">
+        <p class="step-number">3 di 3</p>
+        <h3 class="step-title" id="detailsTitle">Ultimi dettagli</h3>
+
+        <div id="guestFields">
+          <label>
+            Numero totale di persone
+            <input type="number" name="persone" min="1" max="8" value="1" inputmode="numeric">
+          </label>
+
+          <label>
+            Di cui bambini
+            <input type="number" name="bambini" min="0" max="6" value="0" inputmode="numeric">
+          </label>
+
+          <label>
+            Esigenze alimentari
+            <select name="alimentazione">
+              <option value="Nessuna">Nessuna</option>
+              <option value="Vegetariano">Vegetariano</option>
+              <option value="Vegano">Vegano</option>
+              <option value="Celiachia">Celiachia</option>
+              <option value="Altro">Altro</option>
+            </select>
+          </label>
+
+          <label>
+            Allergie, intolleranze o note
+            <textarea name="note" rows="4" placeholder="Scrivi qui eventuali indicazioni"></textarea>
+          </label>
+        </div>
+
+        <p class="decline-message" id="declineMessage" hidden>
+          Ci dispiace che tu non possa esserci. Grazie comunque per averci fatto sapere.
+        </p>
+
+        <div class="step-actions">
+          <button class="secondary-step previous-step" type="button">Indietro</button>
+          <button class="gold-button" id="submitRsvp" type="submit">Invia risposta</button>
+        </div>
+
+        <p class="rsvp-status" id="rsvpStatus" role="status" aria-live="polite"></p>
+        <small>I dati verranno utilizzati esclusivamente per organizzare il matrimonio.</small>
+      </div>
     </form>
+
+    <div class="rsvp-success" id="rsvpSuccess" hidden>
+      <div class="success-heart">♥</div>
+      <p class="eyebrow light">Grazie</p>
+      <h3 id="successTitle">La tua risposta è stata registrata.</h3>
+      <p id="successText">Non vediamo l'ora di condividere questa giornata con te.</p>
+      <button class="secondary-step" id="newResponse" type="button">Invia un'altra risposta</button>
+    </div>
   </div>
 </section>
 

@@ -40,37 +40,71 @@ menu.querySelectorAll("a").forEach(link => {
 });
 
 
-// INCOLLA QUI L'URL DELLA WEB APP DI GOOGLE APPS SCRIPT
+
+// RSVP collegato a Google Sheets
 const RSVP_ENDPOINT = "https://script.google.com/macros/s/AKfycby8Q8-87OCHyimg-kfykko4R9OXED5xXzMI2ksKwJY5EP_HpUXKGRubqka1ydU20XI_ow/exec";
 
 const rsvpForm = document.getElementById("rsvpForm");
+const rsvpSuccess = document.getElementById("rsvpSuccess");
 const rsvpStatus = document.getElementById("rsvpStatus");
 const submitRsvp = document.getElementById("submitRsvp");
-const presenzaField = document.getElementById("presenza");
 const guestFields = document.getElementById("guestFields");
+const declineMessage = document.getElementById("declineMessage");
+const detailsTitle = document.getElementById("detailsTitle");
+const successTitle = document.getElementById("successTitle");
+const successText = document.getElementById("successText");
+const newResponse = document.getElementById("newResponse");
+const steps = [...document.querySelectorAll(".rsvp-step")];
+let currentStep = 0;
 
-function updateGuestFields() {
-  const notComing = presenzaField.value === "No";
-  guestFields.hidden = notComing;
+function showStep(index) {
+  currentStep = Math.max(0, Math.min(index, steps.length - 1));
+  steps.forEach((step, i) => step.classList.toggle("active", i === currentStep));
+}
+
+function selectedAttendance() {
+  return rsvpForm.querySelector('input[name="presenza"]:checked')?.value || "";
+}
+
+function prepareFinalStep() {
+  const no = selectedAttendance() === "No";
+  guestFields.hidden = no;
+  declineMessage.hidden = !no;
+  detailsTitle.textContent = no ? "Grazie per averci risposto" : "Ultimi dettagli";
 
   guestFields.querySelectorAll("input, select, textarea").forEach(field => {
-    field.disabled = notComing;
+    field.disabled = no;
   });
 }
 
-presenzaField.addEventListener("change", updateGuestFields);
-updateGuestFields();
+document.querySelectorAll(".next-step").forEach(button => {
+  button.addEventListener("click", () => {
+    const active = steps[currentStep];
+    const requiredFields = [...active.querySelectorAll("input[required], select[required], textarea[required]")];
+    const valid = requiredFields.every(field => field.reportValidity());
+
+    if (!valid) return;
+    if (currentStep === 1 && !selectedAttendance()) return;
+
+    if (currentStep === 1) prepareFinalStep();
+    showStep(currentStep + 1);
+  });
+});
+
+document.querySelectorAll(".previous-step").forEach(button => {
+  button.addEventListener("click", () => showStep(currentStep - 1));
+});
+
+// Link personalizzato: ?guest=Mario%20Rossi
+const guestParam = new URLSearchParams(window.location.search).get("guest");
+if (guestParam) {
+  const guestName = document.getElementById("guestName");
+  guestName.value = guestParam;
+}
 
 rsvpForm.addEventListener("submit", async (event) => {
   event.preventDefault();
-
   if (!rsvpForm.reportValidity()) return;
-
-  if (!RSVP_ENDPOINT.startsWith("https://script.google.com/")) {
-    rsvpStatus.textContent = "Il modulo non è ancora collegato. Completa prima la configurazione Google.";
-    rsvpStatus.className = "rsvp-status error";
-    return;
-  }
 
   submitRsvp.disabled = true;
   submitRsvp.textContent = "Invio in corso…";
@@ -81,24 +115,49 @@ rsvpForm.addEventListener("submit", async (event) => {
   payload.timestampClient = new Date().toISOString();
   payload.pagina = window.location.href;
 
+  if (payload.presenza === "No") {
+    payload.persone = "0";
+    payload.bambini = "0";
+    payload.alimentazione = "";
+    payload.note = "";
+  }
+
   try {
-    const response = await fetch(RSVP_ENDPOINT, {
+    await fetch(RSVP_ENDPOINT, {
       method: "POST",
       mode: "no-cors",
       headers: { "Content-Type": "text/plain;charset=utf-8" },
       body: JSON.stringify(payload)
     });
 
-    rsvpStatus.textContent = "Grazie! La tua risposta è stata registrata.";
-    rsvpStatus.className = "rsvp-status success";
-    rsvpForm.reset();
-    updateGuestFields();
+    rsvpForm.hidden = true;
+    rsvpSuccess.hidden = false;
+
+    const firstName = (payload.nome || "").trim().split(" ")[0];
+    if (payload.presenza === "Sì") {
+      successTitle.textContent = `Grazie${firstName ? ", " + firstName : ""}!`;
+      successText.textContent = "La tua conferma è stata registrata. Non vediamo l'ora di festeggiare insieme.";
+    } else {
+      successTitle.textContent = `Grazie${firstName ? ", " + firstName : ""} per averci risposto.`;
+      successText.textContent = "Ci dispiace che tu non possa esserci. Ti penseremo durante questa giornata speciale.";
+    }
   } catch (error) {
     console.error(error);
     rsvpStatus.textContent = "Non siamo riusciti a inviare la risposta. Riprova tra poco.";
     rsvpStatus.className = "rsvp-status error";
   } finally {
     submitRsvp.disabled = false;
-    submitRsvp.textContent = "Conferma presenza";
+    submitRsvp.textContent = "Invia risposta";
   }
+});
+
+newResponse.addEventListener("click", () => {
+  rsvpForm.reset();
+  guestFields.hidden = false;
+  declineMessage.hidden = true;
+  rsvpSuccess.hidden = true;
+  rsvpForm.hidden = false;
+  showStep(0);
+  const guestName = document.getElementById("guestName");
+  if (guestParam) guestName.value = guestParam;
 });

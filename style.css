@@ -554,3 +554,156 @@ h2 {
   opacity: .65;
   cursor: wait;
 }
+
+
+/* RSVP guidato */
+.rsvp-wizard {
+  max-width: 650px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.rsvp-step {
+  display: none;
+  animation: stepFade .35s ease;
+}
+
+.rsvp-step.active {
+  display: grid;
+  gap: 18px;
+}
+
+@keyframes stepFade {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.step-number {
+  margin: 0;
+  text-align: center;
+  color: var(--gold-light);
+  font-size: .76rem;
+  font-weight: 850;
+  letter-spacing: .15em;
+  text-transform: uppercase;
+}
+
+.step-title {
+  margin: 0 0 8px;
+  text-align: center;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(1.8rem, 7vw, 2.7rem);
+  font-weight: 400;
+}
+
+.attendance-options {
+  display: grid;
+  gap: 12px;
+}
+
+.attendance-card {
+  display: block;
+  cursor: pointer;
+}
+
+.attendance-card input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.attendance-card span {
+  display: grid;
+  gap: 4px;
+  padding: 18px;
+  border: 1px solid rgba(255,255,255,.23);
+  border-radius: 18px;
+  background: rgba(255,255,255,.055);
+  transition: border-color .2s ease, background .2s ease, transform .2s ease;
+}
+
+.attendance-card input:checked + span {
+  border-color: var(--gold);
+  background: rgba(201,163,92,.17);
+  transform: translateY(-1px);
+}
+
+.attendance-card strong {
+  font-size: 1.02rem;
+}
+
+.attendance-card small {
+  color: rgba(255,255,255,.66);
+}
+
+.step-actions {
+  display: grid;
+  grid-template-columns: .72fr 1.28fr;
+  gap: 10px;
+}
+
+.secondary-step {
+  min-height: 52px;
+  border: 1px solid rgba(255,255,255,.3);
+  color: white;
+  background: transparent;
+  border-radius: 999px;
+  padding: 13px 18px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.decline-message {
+  text-align: center;
+  color: rgba(255,255,255,.8);
+  padding: 18px;
+  border: 1px solid rgba(255,255,255,.18);
+  border-radius: 18px;
+}
+
+.rsvp-success {
+  max-width: 650px;
+  margin: 28px auto 0;
+  padding: 34px 22px;
+  text-align: center;
+  border: 1px solid rgba(255,255,255,.2);
+  border-radius: 28px;
+  background: rgba(255,255,255,.055);
+}
+
+.success-heart {
+  width: 58px;
+  height: 58px;
+  display: grid;
+  place-items: center;
+  margin: 0 auto 18px;
+  border-radius: 50%;
+  background: var(--gold);
+  color: var(--navy);
+  font-size: 1.5rem;
+}
+
+.rsvp-success h3 {
+  margin: 0 0 10px;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(2rem, 8vw, 3.2rem);
+  font-weight: 400;
+}
+
+.rsvp-success p {
+  color: rgba(255,255,255,.78);
+}
+
+.rsvp-success .secondary-step {
+  margin-top: 16px;
+}
+
+@media (max-width: 520px) {
+  .step-actions {
+    grid-template-columns: 1fr;
+  }
+
+  .step-actions .secondary-step {
+    order: 2;
+  }
+}
