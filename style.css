@@ -524,3 +524,33 @@ h2 {
     border-right: 0;
   }
 }
+
+
+#guestFields {
+  display: grid;
+  gap: 15px;
+}
+
+#guestFields[hidden] {
+  display: none;
+}
+
+.rsvp-status {
+  min-height: 24px;
+  margin: 2px 0 0;
+  text-align: center;
+  font-weight: 800;
+}
+
+.rsvp-status.success {
+  color: #dce8c8;
+}
+
+.rsvp-status.error {
+  color: #ffd0d0;
+}
+
+.gold-button:disabled {
+  opacity: .65;
+  cursor: wait;
+}

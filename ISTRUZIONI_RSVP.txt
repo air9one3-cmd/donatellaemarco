@@ -1,0 +1,53 @@
+CONFIGURAZIONE RSVP CON GOOGLE SHEETS
+
+1. CREA IL FOGLIO
+- Apri Google Drive.
+- Crea un nuovo Foglio Google.
+- Chiamalo, ad esempio: Conferme matrimonio Donatella e Marco.
+
+2. APRI APPS SCRIPT
+- Nel foglio scegli: Estensioni > Apps Script.
+- Cancella il codice presente.
+- Copia tutto il contenuto del file google-apps-script.gs.
+- Incollalo nell'editor.
+- Salva il progetto.
+
+3. PUBBLICA COME WEB APP
+- Clicca Distribuisci > Nuova distribuzione.
+- Tipo: Applicazione web.
+- Esegui come: Te.
+- Chi ha accesso: Chiunque.
+- Clicca Distribuisci.
+- Autorizza il progetto quando richiesto.
+- Copia l'URL che termina con /exec.
+
+4. COLLEGA IL SITO
+- Apri script.js.
+- Cerca:
+  const RSVP_ENDPOINT = "INCOLLA_QUI_URL_WEB_APP";
+- Sostituisci il testo tra virgolette con l'URL /exec copiato.
+- Salva.
+- Carica script.js aggiornato su GitHub.
+
+5. PROVA
+- Apri il sito in incognito.
+- Invia una risposta di prova.
+- Controlla il foglio Google: comparirà una nuova riga.
+
+DATI REGISTRATI
+- data e ora
+- nome e cognome
+- presenza sì/no
+- numero totale di persone
+- numero bambini
+- esigenza alimentare
+- allergie o note
+- pagina da cui è arrivata la risposta
+
+PRIVACY
+Il testo sotto il modulo informa che i dati saranno usati soltanto per l'organizzazione del matrimonio.
+Dopo l'evento potrai esportare il foglio in Excel e poi cancellarlo.
+
+
+STATO ATTUALE
+Il sito è già collegato alla Web App Google Apps Script indicata dall'utente.

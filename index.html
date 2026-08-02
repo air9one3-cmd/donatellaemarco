@@ -123,33 +123,52 @@
     <h2>Conferma la tua presenza</h2>
     <p>Ti chiediamo di farci sapere se sarai dei nostri e di segnalarci eventuali intolleranze o esigenze particolari.</p>
 
-    <form class="rsvp-form" action="#" method="post">
+    <form class="rsvp-form" id="rsvpForm">
       <label>
         Nome e cognome
-        <input type="text" name="nome" placeholder="Es. Mario Rossi" required>
+        <input type="text" name="nome" placeholder="Es. Mario Rossi" autocomplete="name" required>
       </label>
 
       <label>
         Sarai presente?
-        <select name="presenza" required>
+        <select name="presenza" id="presenza" required>
           <option value="">Seleziona</option>
-          <option value="si">Sì, ci sarò</option>
-          <option value="no">Purtroppo non potrò esserci</option>
+          <option value="Sì">Sì, con piacere</option>
+          <option value="No">Purtroppo non potrò esserci</option>
         </select>
       </label>
 
-      <label>
-        Numero di persone
-        <input type="number" name="persone" min="1" max="8" placeholder="Es. 2">
-      </label>
+      <div id="guestFields">
+        <label>
+          Numero totale di persone
+          <input type="number" name="persone" min="1" max="8" value="1" inputmode="numeric">
+        </label>
 
-      <label>
-        Allergie, intolleranze o note
-        <textarea name="note" rows="4" placeholder="Scrivi qui eventuali indicazioni"></textarea>
-      </label>
+        <label>
+          Di cui bambini
+          <input type="number" name="bambini" min="0" max="6" value="0" inputmode="numeric">
+        </label>
 
-      <button class="gold-button" type="submit">Conferma presenza</button>
-      <small>Il modulo verrà collegato al sistema di raccolta delle risposte prima della pubblicazione definitiva.</small>
+        <label>
+          Esigenze alimentari
+          <select name="alimentazione">
+            <option value="Nessuna">Nessuna</option>
+            <option value="Vegetariano">Vegetariano</option>
+            <option value="Vegano">Vegano</option>
+            <option value="Celiachia">Celiachia</option>
+            <option value="Altro">Altro</option>
+          </select>
+        </label>
+
+        <label>
+          Allergie, intolleranze o note
+          <textarea name="note" rows="4" placeholder="Scrivi qui eventuali indicazioni"></textarea>
+        </label>
+      </div>
+
+      <button class="gold-button" id="submitRsvp" type="submit">Conferma presenza</button>
+      <p class="rsvp-status" id="rsvpStatus" role="status" aria-live="polite"></p>
+      <small>I dati verranno utilizzati esclusivamente per organizzare il matrimonio.</small>
     </form>
   </div>
 </section>
