@@ -1141,3 +1141,32 @@ body.guest-loading::after {
 [hidden] {
   display: none !important;
 }
+
+.rsvp-deadline {
+  width: fit-content;
+  margin: 24px auto 32px;
+  padding: 11px 20px;
+  border-top: 1px solid rgba(199, 161, 91, 0.55);
+  border-bottom: 1px solid rgba(199, 161, 91, 0.55);
+  text-align: center;
+  color: var(--muted);
+  font-size: 0.9rem;
+  letter-spacing: 0.02em;
+}
+
+.rsvp-deadline span {
+  margin-right: 4px;
+}
+
+.rsvp-deadline strong {
+  color: var(--navy);
+  font-weight: 600;
+}
+
+@media (max-width: 600px) {
+  .rsvp-deadline {
+    margin: 20px auto 28px;
+    padding: 10px 14px;
+    font-size: 0.86rem;
+  }
+}
